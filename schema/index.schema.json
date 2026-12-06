@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/FerroApps/Ferrocord-plugins/main/schema/index.schema.json",
+  "title": "Ferrocord community plugin index",
+  "description": "index.json of FerroApps/Ferrocord-plugins (schema 1). Fields that mirror plugin.toml must match the package; the app ignores unknown fields, but this repository rejects them so typos are caught in review.",
+  "type": "object",
+  "required": [
+    "schema",
+    "plugins"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema": {
+      "const": 1
+    },
+    "plugins": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "$ref": "#/$defs/plugin"
+      }
+    }
+  },
+  "$defs": {
+    "permission": {
+      "enum": [
+        "read_messages",
+        "read_presence",
+        "transform_outgoing",
+        "send_messages",
+        "reactions",
+        "clipboard",
+        "composer",
+        "storage",
+        "network",
+        "decorations"
+      ]
+    },
+    "https": {
+      "type": "string",
+      "maxLength": 300,
+      "pattern": "^https://[^\\s/@:]+(/[^\\s]*)?$"
+    },
+    "plugin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "version",
+        "author",
+        "description",
+        "api_version",
+        "permissions",
+        "network_hosts",
+        "homepage",
+        "download_url",
+        "sha256",
+        "license",
+        "size"
+      ],
+      "properties": {
+        "id": {
+          "description": "plugin.toml `id`.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+        },
+        "name": {
+          "description": "plugin.toml `name`.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "version": {
+          "description": "plugin.toml `version`.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "author": {
+          "description": "plugin.toml `author`.",
+          "type": "string",
+          "maxLength": 64
+        },
+        "description": {
+          "description": "plugin.toml `description` (the app shows at most 300 characters).",
+          "type": "string",
+          "maxLength": 500
+        },
+        "api_version": {
+          "description": "plugin.toml `api_version` (the plugin ABI).",
+          "type": "integer",
+          "minimum": 1
+        },
+        "min_app_version": {
+          "description": "Catalog only: the oldest Ferrocord that runs it.",
+          "type": "string",
+          "pattern": "^([0-9]{1,9})(\\.[0-9]{1,9}){0,3}$"
+        },
+        "permissions": {
+          "description": "plugin.toml `permissions`, sorted.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/permission"
+          }
+        },
+        "network_hosts": {
+          "description": "plugin.toml `network_hosts` (only with the network permission).",
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 253,
+            "pattern": "^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$"
+          }
+        },
+        "homepage": {
+          "description": "Catalog only: the plugin's source repository.",
+          "$ref": "#/$defs/https"
+        },
+        "icon_url": {
+          "description": "Catalog only: optional icon (PNG).",
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "$ref": "#/$defs/https"
+            }
+          ]
+        },
+        "download_url": {
+          "description": "Catalog only: the .ferroplug on GitHub Releases.",
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/download/[^\\s]+\\.(ferroplug|zip)$"
+        },
+        "sha256": {
+          "description": "Catalog only: SHA-256 of the file at download_url, lowercase hex.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "license": {
+          "description": "Catalog only: SPDX licence id of the plugin.",
+          "type": "string",
+          "maxLength": 64
+        },
+        "size": {
+          "description": "Catalog only: size of the file at download_url in bytes (at most 16 MiB).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16777216
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "permissions": {
+                "contains": {
+                  "const": "network"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "network_hosts": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "network_hosts": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

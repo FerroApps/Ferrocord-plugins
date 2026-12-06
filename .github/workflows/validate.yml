@@ -1,0 +1,48 @@
+name: Validate index
+
+on:
+  pull_request:
+    paths:
+      - "index.json"
+      - "README.md"
+      - "schema/**"
+      - "scripts/**"
+      - ".github/workflows/validate.yml"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # Never run code from the PR with secrets: this workflow has none,
+          # and pull_request (not pull_request_target) runs untrusted forks
+          # without write access.
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the validator's dependencies
+        run: pip install "jsonschema==4.26.0" "wasmtime==51.0.0"
+
+      - name: The target branch's index (only new or changed entries are downloaded)
+        if: github.event_name == 'pull_request'
+        run: git show "origin/${{ github.base_ref }}:index.json" > /tmp/base-index.json || echo '{"schema":1,"plugins":[]}' > /tmp/base-index.json
+
+      - name: Validate (schema, unique ids, README in sync, download, SHA-256, size, manifest, wasm)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 -I scripts/validate.py --base /tmp/base-index.json index.json
+          else
+            python3 -I scripts/validate.py index.json
+          fi
