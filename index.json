@@ -1,5 +1,151 @@
 {
   "$schema": "./schema/index.schema.json",
   "schema": 1,
-  "plugins": []
+  "plugins": [
+    {
+      "id": "calc",
+      "name": "Calculator & Converter",
+      "version": "1.0.0",
+      "author": "Dasemu",
+      "description": "/calc for math and percentages, /conv for unit conversion. Inserts the answer into the message box.",
+      "api_version": 1,
+      "permissions": [
+        "composer"
+      ],
+      "network_hosts": [],
+      "homepage": "https://github.com/Dasemu/ferrocord-plugin-calc",
+      "license": "MIT",
+      "icon_url": "",
+      "download_url": "https://github.com/Dasemu/ferrocord-plugin-calc/releases/download/v1.0.0/calc-1.0.0.ferroplug",
+      "sha256": "914283fc0f1b8581ae0d1a9e859fc0507fe675d3bc0a0a1b63bec4b829fed8ac",
+      "size": 114383
+    },
+    {
+      "id": "clearurls",
+      "name": "ClearURLs",
+      "version": "1.0.0",
+      "author": "Dasemu",
+      "description": "Strips tracking parameters (utm_*, fbclid, gclid, si, Amazon ref/tag, ...) from links in the messages you send. Pure and offline.",
+      "api_version": 1,
+      "permissions": [
+        "transform_outgoing"
+      ],
+      "network_hosts": [],
+      "homepage": "https://github.com/Dasemu/ferrocord-plugin-clearurls",
+      "license": "MIT",
+      "icon_url": "",
+      "download_url": "https://github.com/Dasemu/ferrocord-plugin-clearurls/releases/download/v1.0.0/clearurls-1.0.0.ferroplug",
+      "sha256": "e6e3469ba26d317026b827258e2e966c8f4743b2a2ef03a060c73da4753d08f3",
+      "size": 91315
+    },
+    {
+      "id": "edithistory",
+      "name": "EditHistory",
+      "version": "1.0.0",
+      "author": "Dasemu",
+      "description": "Shows what a message said before it was edited. Never records deletions.",
+      "api_version": 1,
+      "permissions": [
+        "decorations",
+        "read_messages",
+        "storage"
+      ],
+      "network_hosts": [],
+      "homepage": "https://github.com/Dasemu/ferrocord-plugin-edithistory",
+      "license": "MIT",
+      "icon_url": "",
+      "download_url": "https://github.com/Dasemu/ferrocord-plugin-edithistory/releases/download/v1.0.0/edithistory-1.0.0.ferroplug",
+      "sha256": "885b516c621992b650d0ff013c012d119d66ee41593a6251de5f652af217ff3e",
+      "size": 95029
+    },
+    {
+      "id": "fixembeds",
+      "name": "FixEmbeds",
+      "version": "1.0.0",
+      "author": "Dasemu",
+      "description": "Rewrites X/Twitter, Instagram, TikTok, Reddit, Bluesky and Pixiv links to embed-fixing mirrors before you send them.",
+      "api_version": 1,
+      "permissions": [
+        "clipboard",
+        "transform_outgoing"
+      ],
+      "network_hosts": [],
+      "homepage": "https://github.com/Dasemu/ferrocord-plugin-fixembeds",
+      "license": "MIT",
+      "icon_url": "",
+      "download_url": "https://github.com/Dasemu/ferrocord-plugin-fixembeds/releases/download/v1.0.0/fixembeds-1.0.0.ferroplug",
+      "sha256": "b73e5c17f822d7a5b3f4b97acd30fbaa594e78c58274a22b01657823ff3ca046",
+      "size": 77447
+    },
+    {
+      "id": "pronoundb",
+      "name": "PronounDB",
+      "version": "1.0.0",
+      "author": "Dasemu",
+      "description": "Shows people's pronouns from PronounDB under their messages.",
+      "api_version": 1,
+      "permissions": [
+        "decorations",
+        "network",
+        "read_messages",
+        "storage"
+      ],
+      "network_hosts": [
+        "pronoundb.org"
+      ],
+      "homepage": "https://github.com/Dasemu/ferrocord-plugin-pronoundb",
+      "license": "MIT",
+      "icon_url": "",
+      "download_url": "https://github.com/Dasemu/ferrocord-plugin-pronoundb/releases/download/v1.0.0/pronoundb-1.0.0.ferroplug",
+      "sha256": "dddfddefa795276f976fc393b5dafabda98889efc436e439a306212203367679",
+      "size": 106110
+    },
+    {
+      "id": "timezones",
+      "name": "Timezones",
+      "version": "1.0.0",
+      "author": "Dasemu",
+      "description": "Remember where people live and see their local time next to their messages.",
+      "api_version": 1,
+      "permissions": [
+        "composer",
+        "decorations",
+        "read_messages",
+        "storage"
+      ],
+      "network_hosts": [],
+      "homepage": "https://github.com/Dasemu/ferrocord-plugin-timezones",
+      "license": "MIT",
+      "icon_url": "",
+      "download_url": "https://github.com/Dasemu/ferrocord-plugin-timezones/releases/download/v1.0.0/timezones-1.0.0.ferroplug",
+      "sha256": "3b1d5d4e4dfcc1b34d15cc36b29047d99c3548b133e65df140990c69bbfe9fb2",
+      "size": 94772
+    },
+    {
+      "id": "translate",
+      "name": "Translate",
+      "version": "0.1.0",
+      "author": "Dasemu",
+      "description": "Translates messages with a LibreTranslate-compatible server: message menu action and /tr.",
+      "api_version": 1,
+      "permissions": [
+        "clipboard",
+        "composer",
+        "decorations",
+        "network",
+        "storage"
+      ],
+      "network_hosts": [
+        "libretranslate.com",
+        "translate.argosopentech.com",
+        "translate.terraprint.co"
+      ],
+      "homepage": "https://github.com/Dasemu/ferrocord-plugin-translate",
+      "license": "MIT",
+      "icon_url": "",
+      "download_url": "https://github.com/Dasemu/ferrocord-plugin-translate/releases/download/v0.1.0/translate-0.1.0.ferroplug",
+      "sha256": "e79ae6013c3d54a38a129b9945127a503f20ad7e6b6ad26a1d22a8ca0ab7a022",
+      "size": 111695
+    }
+  ]
 }

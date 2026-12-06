@@ -18,6 +18,13 @@ you turn it on and accept its permissions.
 <!-- One line per index.json entry, sorted by name; CI checks that both lists match. -->
 | Plugin | Id | What it does | Permissions |
 |---|---|---|---|
+| [Calculator & Converter](https://github.com/Dasemu/ferrocord-plugin-calc) | `calc` | /calc for math and percentages, /conv for unit conversion. Inserts the answer into the message box. | composer |
+| [ClearURLs](https://github.com/Dasemu/ferrocord-plugin-clearurls) | `clearurls` | Strips tracking parameters (utm_*, fbclid, gclid, si, Amazon ref/tag, ...) from links in the messages you send. Pure and offline. | transform_outgoing |
+| [EditHistory](https://github.com/Dasemu/ferrocord-plugin-edithistory) | `edithistory` | Shows what a message said before it was edited. Never records deletions. | decorations, read_messages, storage |
+| [FixEmbeds](https://github.com/Dasemu/ferrocord-plugin-fixembeds) | `fixembeds` | Rewrites X/Twitter, Instagram, TikTok, Reddit, Bluesky and Pixiv links to embed-fixing mirrors before you send them. | clipboard, transform_outgoing |
+| [PronounDB](https://github.com/Dasemu/ferrocord-plugin-pronoundb) | `pronoundb` | Shows people's pronouns from PronounDB under their messages. | decorations, network, read_messages, storage |
+| [Timezones](https://github.com/Dasemu/ferrocord-plugin-timezones) | `timezones` | Remember where people live and see their local time next to their messages. | composer, decorations, read_messages, storage |
+| [Translate](https://github.com/Dasemu/ferrocord-plugin-translate) | `translate` | Translates messages with a LibreTranslate-compatible server: message menu action and /tr. | clipboard, composer, decorations, network, storage |
 
 ## How it works
 
