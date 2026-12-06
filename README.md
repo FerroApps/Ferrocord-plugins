@@ -19,6 +19,7 @@ you turn it on and accept its permissions.
 | Plugin | Id | What it does | Permissions |
 |---|---|---|---|
 | [Calculator & Converter](https://github.com/Dasemu/ferrocord-plugin-calc) | `calc` | /calc for math and percentages, /conv for unit conversion. Inserts the answer into the message box. | composer |
+| [ClearURLs](https://github.com/Dasemu/ferrocord-plugin-clearurls) | `clearurls` | Strips tracking parameters (utm_*, fbclid, gclid, si, Amazon ref/tag, ...) from links in the messages you send. Pure and offline. | transform_outgoing |
 | [EditHistory](https://github.com/Dasemu/ferrocord-plugin-edithistory) | `edithistory` | Shows what a message said before it was edited. Never records deletions. | decorations, read_messages, storage |
 | [FixEmbeds](https://github.com/Dasemu/ferrocord-plugin-fixembeds) | `fixembeds` | Rewrites X/Twitter, Instagram, TikTok, Reddit, Bluesky and Pixiv links to embed-fixing mirrors before you send them. | clipboard, transform_outgoing |
 | [PronounDB](https://github.com/Dasemu/ferrocord-plugin-pronoundb) | `pronoundb` | Shows people's pronouns from PronounDB under their messages. | decorations, network, read_messages, storage |

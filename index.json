@@ -21,6 +21,24 @@
       "size": 114383
     },
     {
+      "id": "clearurls",
+      "name": "ClearURLs",
+      "version": "1.0.0",
+      "author": "Dasemu",
+      "description": "Strips tracking parameters (utm_*, fbclid, gclid, si, Amazon ref/tag, ...) from links in the messages you send. Pure and offline.",
+      "api_version": 1,
+      "permissions": [
+        "transform_outgoing"
+      ],
+      "network_hosts": [],
+      "homepage": "https://github.com/Dasemu/ferrocord-plugin-clearurls",
+      "license": "MIT",
+      "icon_url": "",
+      "download_url": "https://github.com/Dasemu/ferrocord-plugin-clearurls/releases/download/v1.0.0/clearurls-1.0.0.ferroplug",
+      "sha256": "e6e3469ba26d317026b827258e2e966c8f4743b2a2ef03a060c73da4753d08f3",
+      "size": 91315
+    },
+    {
       "id": "edithistory",
       "name": "EditHistory",
       "version": "1.0.0",
